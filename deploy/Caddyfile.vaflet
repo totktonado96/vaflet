@@ -1,0 +1,36 @@
+# The vaflet.com block, as it sits at the end of Hypa's live Caddyfile on the server
+# (/srv/hypa/app/docker/Caddyfile, mounted into hypa-menu-caddy-1). Hypa's cloud deploy never
+# overwrites docker/ on the server, so the block survives their releases; this copy is the
+# reference if it ever has to be put back. Caddy obtains and renews the certificate itself.
+#
+# Edit the live file in place (the container sees the inode, so a rename-on-save editor would
+# leave Caddy reading the old one), then:
+#   docker exec hypa-menu-caddy-1 caddy reload --config /etc/caddy/Caddyfile --adapter caddyfile
+
+# >>> vaflet.com
+vaflet.com {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=63072000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Until SMTP_PASS is on the server, the contact form is still answered by the Vercel
+	# deployment, which has it. Delete this handle once /srv/vaflet/runtime/production.env has it.
+	handle /api/contact {
+		reverse_proxy https://vaflet.vercel.app {
+			header_up Host vaflet.vercel.app
+		}
+	}
+
+	handle {
+		reverse_proxy vaflet:3000
+	}
+}
+
+www.vaflet.com {
+	redir https://vaflet.com{uri} permanent
+}
+# <<< vaflet.com

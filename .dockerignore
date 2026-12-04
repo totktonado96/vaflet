@@ -1,0 +1,16 @@
+.git
+.github
+.next
+.vercel
+.claude
+node_modules
+brand
+docs
+scripts
+deploy
+*.tsbuildinfo
+next-env.d.ts
+.env*
+.DS_Store
+Dockerfile
+.dockerignore

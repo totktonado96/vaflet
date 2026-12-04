@@ -1,0 +1,26 @@
+# vaflet.com on the Hypa server (179.236.92.176), installed as /srv/vaflet/compose.yml.
+#
+# There is no port on the host: Hypa's Caddy already owns 80/443 and terminates TLS for every
+# name on the machine, so the container joins Caddy's network under the name `vaflet` and Caddy
+# proxies vaflet.com to vaflet:3000 (deploy/Caddyfile.vaflet). TAG comes from /srv/vaflet/.env,
+# which deploy/receive.sh rewrites on every release.
+name: vaflet
+
+services:
+  web:
+    image: vaflet-web:${TAG:?TAG is set in /srv/vaflet/.env}
+    restart: unless-stopped
+    env_file: /srv/vaflet/runtime/production.env
+    networks:
+      edge:
+        aliases: [vaflet]
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: '3'
+
+networks:
+  edge:
+    external: true
+    name: hypa-menu_default
