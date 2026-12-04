@@ -61,8 +61,8 @@ export type Product = {
 
 /**
  * The system, one product at a time. Pointing at a row paints the stage in that
- * product's colour — the colours its own front page gives it — and puts its
- * screen up, so the five read as one family and not as five vendors.
+ * product's colour and puts its screen up, so the eight read as one family and
+ * not as eight vendors.
  */
 export function Ecosystem({ products, line }: { products: Product[]; line: string }) {
   const [on, setOn] = useState(0);
@@ -187,7 +187,7 @@ export function ServerArt() {
 export type Step = { title: string; body: string; screen: Screen };
 
 /**
- * One order, walked through the five products it touches. The rail at the top
+ * One order, walked through the products it touches. The rail at the top
  * is the one the product's own front page draws; here the scrollbar moves the
  * order along it, and each stop puts up the screen it lands on.
  */
@@ -333,8 +333,8 @@ export function OrderPath({ steps }: { steps: Step[] }) {
 }
 
 /**
- * The room with the line to the cloud cut. The floor keeps taking orders and
- * printing them against the restaurant's own server; what the cloud has not
+ * The room with the line to the cloud cut. The floor keeps taking orders, cooking
+ * and printing them against the restaurant's own server; what the cloud has not
  * heard about piles up, and goes up by itself once the line is back. A drawing
  * of the behaviour — the counts are the drawing's own.
  */
@@ -368,11 +368,14 @@ export function OfflineSwitch() {
       ? `Catching up — ${waiting} to go`
       : "Everything is in the cloud";
 
+  // everything in the room that talks to the server, never to the cloud; a guest's own
+  // phone is not here, because it orders over the internet and the product says so
   const room = [
-    { id: "till", x: 140, label: "Till" },
-    { id: "phones", x: 380, label: "Waiters’ phones" },
-    { id: "kitchen", x: 620, label: "Kitchen printer" },
-    { id: "bar", x: 860, label: "Bar printer" },
+    { id: "till", x: 104, label: "Till" },
+    { id: "phones", x: 302, label: "Waiters’ phones" },
+    { id: "tablets", x: 500, label: "Table tablets" },
+    { id: "kitchen", x: 698, label: "Kitchen screen" },
+    { id: "printers", x: 896, label: "Printers" },
   ];
   const SERVER = { x: 500, y: 250 };
   const CLOUD = { x: 500, y: 60 };
@@ -405,7 +408,7 @@ export function OfflineSwitch() {
       </div>
 
       <div className="mt-8 overflow-hidden rounded-[1.25rem] bg-white md:rounded-[2rem]">
-        <svg viewBox="0 0 1000 520" className="block h-auto w-full" role="img" aria-label="The cloud above, the restaurant's server in the middle, and the till, waiters' phones and two printers wired to the server">
+        <svg viewBox="0 0 1000 520" className="block h-auto w-full" role="img" aria-label="The cloud above, the restaurant's server in the middle, and the till, waiters' phones, table tablets, the kitchen screen and the printers wired to the server">
           {/* the internet: the one line a storm or a provider can cut */}
           <line
             x1={CLOUD.x}
@@ -439,7 +442,7 @@ export function OfflineSwitch() {
           {motion &&
             room.map((d, i) => (
               <circle key={d.id} r="6" fill={FIRE}>
-                <animateMotion dur={`${2.2 + i * 0.35}s`} repeatCount="indefinite" begin={`${i * 0.5}s`} keyPoints={d.id === "phones" || d.id === "till" ? "1;0" : "0;1"} keyTimes="0;1" calcMode="linear">
+                <animateMotion dur={`${2.2 + i * 0.35}s`} repeatCount="indefinite" begin={`${i * 0.5}s`} keyPoints={d.id === "kitchen" || d.id === "printers" ? "0;1" : "1;0"} keyTimes="0;1" calcMode="linear">
                   <mpath href={`#sh-wire-${d.id}`} />
                 </animateMotion>
               </circle>
@@ -467,7 +470,7 @@ export function OfflineSwitch() {
               Restaurant server
             </text>
             <text textAnchor="middle" y="20" fontSize="13" fill="rgba(255,255,255,0.85)">
-              orders · till · printing · menu
+              orders · till · kitchen · stock
             </text>
           </g>
           {cut && waiting > 0 && (
@@ -481,8 +484,8 @@ export function OfflineSwitch() {
 
           {room.map((d) => (
             <g key={d.id} transform={`translate(${d.x} ${ROOM_Y})`}>
-              <rect x="-100" y="-34" width="200" height="68" rx="18" fill={BLUSH} />
-              <text textAnchor="middle" y="6" fontSize="17" fontWeight="700" fill={INK}>
+              <rect x="-90" y="-34" width="180" height="68" rx="18" fill={BLUSH} />
+              <text textAnchor="middle" y="6" fontSize="16" fontWeight="700" fill={INK}>
                 {d.label}
               </text>
             </g>
@@ -493,6 +496,68 @@ export function OfflineSwitch() {
       <div className="mt-6 flex flex-wrap gap-x-10 gap-y-2 text-[13px] font-bold uppercase tracking-[0.14em] opacity-70">
         <span className="tabular-nums">Orders on the floor: {taken}</span>
         <span className="tabular-nums">Waiting for the cloud: {waiting}</span>
+      </div>
+    </div>
+  );
+}
+
+type BotNote = {
+  from: "bot" | "owner";
+  title?: string;
+  lines: string[];
+  buttons?: string[];
+  /** the bar down the note's edge, the way the bot tells money from trouble */
+  tone?: string;
+};
+
+/**
+ * The owner's Telegram, drawn. Every notice is worded the way the bot's own English
+ * catalogue words it; the restaurant, the people and the figures are the drawing's.
+ */
+export function BotChat({ notes }: { notes: BotNote[] }) {
+  return (
+    <div
+      className="mx-auto w-full max-w-[26rem] overflow-hidden rounded-[1.6rem] text-[14px] leading-snug"
+      style={{ backgroundColor: "#0E1621", color: "#E9EEF3", boxShadow: "0 40px 80px -30px rgba(0,0,0,0.6)" }}
+      role="img"
+      aria-label="An illustration of the owner's Telegram chat with the restaurant's bot: a discount with who gave it and why, an order nobody accepted, stock running low, and a question about Friday's takings answered in plain words"
+    >
+      <div className="flex items-center gap-3 px-5 py-4" style={{ backgroundColor: "#17212B" }}>
+        <span className="grid size-9 place-items-center rounded-full text-[15px] font-extrabold text-white" style={{ backgroundColor: FIRE }}>
+          S
+        </span>
+        <span>
+          <span className="block font-bold">Sahypa · Michelle Cafe</span>
+          <span className="block text-[12px] opacity-60">owner bot</span>
+        </span>
+      </div>
+      <div className="flex flex-col gap-3 px-4 py-5" aria-hidden>
+        {notes.map((n, i) => (
+          <div
+            key={i}
+            className={`max-w-[86%] rounded-[1rem] px-4 py-3 ${n.from === "owner" ? "self-end" : "self-start"}`}
+            style={{
+              backgroundColor: n.from === "owner" ? "#2B5278" : "#182533",
+              borderLeft: n.tone ? `3px solid ${n.tone}` : undefined,
+            }}
+          >
+            {n.title && <p className="font-bold">{n.title}</p>}
+            {n.lines.map((l) => (
+              <p key={l} className={n.title ? "mt-1 opacity-85" : ""}>
+                {l}
+              </p>
+            ))}
+            {n.buttons && (
+              <span className="mt-3 flex gap-2">
+                {n.buttons.map((b) => (
+                  <span key={b} className="rounded-[0.6rem] px-3 py-1.5 text-[12px] font-bold" style={{ backgroundColor: "rgba(255,255,255,0.08)" }}>
+                    {b}
+                  </span>
+                ))}
+              </span>
+            )}
+          </div>
+        ))}
       </div>
     </div>
   );

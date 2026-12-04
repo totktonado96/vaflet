@@ -7,15 +7,31 @@ import Footer from "@/components/Footer";
 import SplitReveal from "@/components/SplitReveal";
 import { AssetShelf, Counters, DriftShot, Filmstrip, PhoneRail, Reveal } from "@/components/case/kit";
 import { PROJECTS } from "@/lib/projects";
-import { AMBER, BLUSH, EDGE_DARK, EDGE_LIGHT, FIRE, INK, LIME, LINE_DARK, LINE_LIGHT, PAPER } from "./palette";
-import { Ecosystem, OfflineSwitch, OrderPath, ServerArt, type Product, type Step } from "./parts";
+import {
+  AMBER,
+  BLUSH,
+  EDGE_DARK,
+  EDGE_LIGHT,
+  EMBER,
+  FIRE,
+  INK,
+  LIME,
+  LINE_DARK,
+  LINE_LIGHT,
+  OLIVE,
+  PAPER,
+  SAGE,
+  SAND,
+} from "./palette";
+import { BotChat, Ecosystem, OfflineSwitch, OrderPath, ServerArt, type Product, type Step } from "./parts";
 
 /**
- * sahypa.menu is not one product, and the case must not read like one. Its own
- * front page gives each part a colour — fire for the table, amber for the
- * waiter, ink for the till, green for the panel, blush for the server — so the
- * case walks through them in those colours, after first following one order
- * across all five. The skin is the product's: warm paper, Unbounded, fire.
+ * sahypa.menu is not one product, and the case must not read like one. It
+ * follows one order across the system first, then walks the products one at a
+ * time, each on a colour of its own, and only then the parts no screen shows:
+ * the bot, the AI, the server in the room. Every screen is the live demo's
+ * Michelle Cafe, shot in English; the menus in the modern design, the waiter's
+ * phone in the classic one at night, the way the owner runs them.
  */
 
 const p = PROJECTS.find((x) => x.slug === "sahypa")!;
@@ -46,76 +62,111 @@ const PRODUCTS: Product[] = [
     line: "A camera on the code at the table opens the menu in the browser. Nothing to install, nobody to sign up — and one order for the whole table, from as many phones as sit at it.",
     plate: FIRE,
     ink: "#FFFFFF",
-    screen: { src: S("g-cover"), alt: "Michelle Cafe's menu at table 5: reviews, the café's hours, a banner and the sections as photo tiles", kind: "phone" },
+    screen: { src: S("g-cover"), alt: "Michelle Cafe's menu at table 5 in the modern design: reviews, the café's hours and the sections as photo tiles", kind: "phone" },
+  },
+  {
+    key: "Tablet",
+    name: "Table tablet",
+    who: "Guests without a phone out",
+    where: "the restaurant’s own tablet",
+    line: "A tablet on the table that adds to the same order as the guests’ phones — and, because it talks to the server in the room, keeps taking orders when the internet is gone.",
+    plate: SAGE,
+    ink: INK,
+    screen: { src: S("tb-home"), alt: "The table tablet at table 5: the café's banner, its rating and hours, and the menu's sections as large photo cards", kind: "desk" },
   },
   {
     key: "Waiter",
     name: "Waiter’s phone",
     who: "Waiters",
-    where: "their own phones, in a browser",
+    where: "their own phones — browser or Android app",
     line: "The room on the waiter’s own phone: every table, the ones calling first. A round from a table rings one way and a call another, so a glance at the pocket is enough.",
     plate: AMBER,
     ink: INK,
-    screen: { src: S("w-room"), alt: "The waiter's room screen: tables as tiles, one lit with a new order", kind: "phone" },
+    screen: { src: S("w-room"), alt: "The waiter's room in the dark theme: tables as tiles, with their orders and totals", kind: "phone" },
   },
   {
     key: "Till",
     name: "Till",
     who: "Cashier and manager",
     where: "any Windows computer",
-    line: "An ordinary Windows computer becomes the till. Cash, card or both, the change worked out, the shift closed on a blind count and a printed Z-report.",
+    line: "An ordinary Windows computer becomes the till. Four ways to pay, a bill split as the table likes, bookings, debtors and delivery by phone — and a senior’s PIN wherever money comes off a bill.",
     plate: INK,
     ink: "#FFFFFF",
-    screen: { src: S("t-room"), alt: "The till's room screen: the tables by area, a rail of the cashier's screens on the left", kind: "desk" },
+    screen: { src: S("t-room"), alt: "The till's room: tables by hall with their totals, bookings and the delivery and takeaway queues", kind: "desk" },
+  },
+  {
+    key: "Kitchen",
+    name: "Kitchen screen",
+    who: "Cooks",
+    where: "a tablet or a screen on the pass",
+    line: "Tickets per station, oldest first, with a timer that turns when a dish runs long. A cook ticks a dish done and the waiter hears that this one is ready — not the whole round.",
+    plate: EMBER,
+    ink: "#FFFFFF",
+    screen: { src: S("k-board"), alt: "The kitchen screen: tickets for tables and a delivery, each with its timer and dishes to tick off", kind: "desk" },
+  },
+  {
+    key: "Stock",
+    name: "Stock and recipes",
+    who: "Owner and manager",
+    where: "the panel, even with no internet",
+    line: "A paid table writes its ingredients off by recipe, so every portion has a cost and a margin — and a dish whose ingredient has run out can take itself off every menu.",
+    plate: SAND,
+    ink: INK,
+    screen: { src: S("p-costing"), alt: "The panel's costing: every dish with its price, its cost, its margin and the share the cost takes", kind: "desk" },
   },
   {
     key: "Panel",
     name: "Owner’s panel",
     who: "Owner and manager",
-    where: "any browser, even at home",
-    line: "The menu with photos, the floor and its QR codes, staff with a PIN and permissions each, revenue, what sells and what guests say — from any browser.",
+    where: "any browser, or installed on a phone",
+    line: "The menu with photos, the floor and its QR codes, staff with a PIN and permissions each, revenue, what sells and what guests say — from any browser, or from the panel installed on a phone.",
     plate: LIME,
     ink: "#FFFFFF",
-    screen: { src: S("p-menu"), alt: "The owner's panel: the menu as photo cards by section, the stop list one tap away", kind: "desk" },
+    screen: { src: S("p-summary"), alt: "The panel's summary: what needs attention, the hall now, the open shift, today's revenue and the period's figures", kind: "desk" },
   },
   {
     key: "Server",
     name: "Restaurant server",
     who: "Nobody — it runs itself",
     where: "the till’s own computer",
-    line: "The restaurant’s own copy of the system, on the computer by the till. The orders, the till and the printers live on it, which is why a shift does not stop when the internet does.",
+    line: "The restaurant’s own copy of the system, on the computer by the till. The orders, the till, the kitchen and the printers live on it, which is why a shift does not stop when the internet does.",
     plate: BLUSH,
     ink: INK,
     art: <ServerArt />,
   },
 ];
 
-/** Order #17, from the table to the owner's figures. */
+/** One order, from the table to the owner's pocket. */
 const STEPS: Step[] = [
   {
     title: "The guest orders from the table",
-    body: "A steak, plov, a lemonade and an ayran leave the guest’s own phone as order #17 — with the service charge worked out before anyone asks.",
-    screen: { src: S("g-orders-sent"), alt: "The guest's order sheet: order #17, sent to the waiter, with its lines and total", kind: "phone" },
+    body: "Dishes leave the guest’s own phone as one round for the whole table — with the service charge worked out before anyone asks.",
+    screen: { src: S("g-sent"), alt: "The guest's phone right after the order was sent to the waiter", kind: "phone" },
   },
   {
     title: "The waiter accepts it",
-    body: "It lands on the waiter’s phone with its own ring. One tap checks it and accepts it; a guest’s order is not fired until somebody on the floor has.",
-    screen: { src: S("w-round"), alt: "The waiter's phone: a table with a new round from the guest, and the button that accepts it", kind: "phone" },
+    body: "It lands on the waiter’s phone with its own ring, even with the screen off. One tap checks it and accepts it; a guest’s order is not fired until somebody on the floor has.",
+    screen: { src: S("w-new"), alt: "The waiter's phone: a new round from a table waiting to be accepted", kind: "phone" },
   },
   {
-    title: "The kitchen gets its ticket",
-    body: "Accepting prints it. Hot dishes to the kitchen, drinks to the bar, each on its own slip — what to cook, and not a single price.",
-    screen: { src: S("s-kitchen"), alt: "A kitchen ticket: the table, the waiter, and the dishes to cook with no prices", kind: "slip" },
+    title: "The kitchen cooks it",
+    body: "On the kitchen screen of the station that cooks it, or on a paper ticket where the restaurant keeps paper — what to cook, and not a single price.",
+    screen: { src: S("k-board"), alt: "The kitchen screen with the round's dishes on a ticket of their own", kind: "desk" },
   },
   {
     title: "The till closes the table",
-    body: "Cash, card or both. The change comes up in green, and a sum below the bill cannot be taken — not by the screen, not by the server.",
-    screen: { src: S("t-pay"), alt: "The till's payment screen: the table's check on the left, cash and card and a keypad on the right", kind: "desk" },
+    body: "Cash, card, transfer or on account, split however the table likes. A sum below the bill cannot be taken — not by the screen, not by the server.",
+    screen: { src: S("t-pay"), alt: "The till's payment screen: the table's check, the ways to pay and the change", kind: "desk" },
   },
   {
-    title: "The owner sees the result",
-    body: "The day’s revenue, the average check and what sold, in the panel. From a laptop at home as easily as from the office.",
-    screen: { src: S("p-analytics"), alt: "The panel's analytics: revenue, orders, the average check and the best-selling dishes", kind: "desk" },
+    title: "Stock writes itself off",
+    body: "The moment the table is paid, every ingredient in its dishes leaves the shelf by recipe. Nobody counts lamb in a notebook at midnight.",
+    screen: { src: S("p-stock"), alt: "The panel's stock: what is on the shelves and what is running low", kind: "desk" },
+  },
+  {
+    title: "The owner hears about it",
+    body: "The day’s revenue and what sold in the panel — and anything that was not routine, a discount, a late round, a till gone quiet, in Telegram.",
+    screen: { src: S("p-phone"), alt: "The owner's panel on a phone: today's summary", kind: "phone" },
   },
 ];
 
@@ -123,32 +174,94 @@ const GUEST = [
   { src: S("g-cover"), caption: "The table — reviews, hours and the sections as photos" },
   { src: S("g-section"), caption: "A section — every dish with its photo and price" },
   { src: S("g-dish"), caption: "A dish — its options, a note, how many" },
-  { src: S("g-cart"), caption: "The cart — each guest’s dishes under their own name" },
-  { src: S("g-orders-accepted"), caption: "The order — accepted by the waiter, in real time" },
+  { src: S("g-cart"), caption: "The cart — the whole table’s round in one place" },
+  { src: S("g-sent"), caption: "Sent — the round under the table’s orders, the bill closed by the waiter" },
   { src: S("g-bill"), caption: "The bill — dishes, service, and what to pay" },
-  { src: S("g-call"), caption: "Call a waiter — one tap, and it says one is coming" },
-  { src: S("g-reviews"), caption: "Reviews — only from people who sat at a table" },
-  { src: S("g-about"), caption: "The place — hours, the way there, how to reach it" },
+  { src: S("g-reviews"), caption: "Reviews — each one says where it was written" },
+  { src: S("g-about"), caption: "The place — open now, the hours, and a route there" },
+];
+
+const TABLET = [
+  { src: S("tb-section"), caption: "A section — four dishes across, the sections along the top" },
+  { src: S("tb-dish"), caption: "A dish — its options, sized for a finger across the table" },
+  { src: S("tb-cart"), caption: "The order — what is new on top, what the kitchen already has below" },
 ];
 
 const WAITER = [
-  { src: S("w-room"), caption: "The room — every table, the calling ones first" },
-  { src: S("w-round"), caption: "A new round — checked and accepted in one tap" },
-  { src: S("w-table"), caption: "A table — its rounds and its check" },
+  { src: S("w-room"), caption: "The room — my tables, the calling ones first" },
+  { src: S("w-new"), caption: "A new round — checked and accepted in one tap" },
+  { src: S("w-table"), caption: "A table — its rounds, its check and tonight’s booking" },
+  { src: S("w-move"), caption: "Move — dishes to another table, the free ones marked" },
+  { src: S("w-handover"), caption: "Hand over — a table, its calls and its bill to a colleague" },
+  { src: S("w-room-all"), caption: "The whole room — every table, and whose it is" },
   { src: S("w-stop"), caption: "The stop list — a dish off every guest’s menu at once" },
-  { src: S("w-settings"), caption: "Settings — sound, the colour scheme, sign out" },
+  { src: S("w-settings"), caption: "Settings — classic or new, vibration, the night theme" },
 ];
 
 const TILL = [
-  { src: S("t-signin"), caption: "Sign-in — pick yourself, type a four-digit PIN" },
-  { src: S("t-room"), caption: "The room — every table by area, takeaway and delivery on top" },
-  { src: S("t-table"), caption: "A table — the dish grid on the left, the round building on the right" },
-  { src: S("t-options"), caption: "A dish with a choice — size, extras, and what each costs" },
-  { src: S("t-table-sent"), caption: "Sent — every line accepted, the table’s total waiting to be paid" },
-  { src: S("t-pay"), caption: "Payment — cash, card or both, and the change in green" },
-  { src: S("t-change"), caption: "The change screen — it stays until somebody dismisses it" },
-  { src: S("t-takeaway"), caption: "Takeaway — a sale over the counter, straight to payment" },
-  { src: S("t-drawer"), caption: "The drawer — float, takings, movements and the shift’s close" },
+  { src: S("t-room"), caption: "The room — every table by hall, bookings in place, delivery and takeaway beside" },
+  { src: S("t-order"), caption: "A table — the dish grid on the left, the round building on the right" },
+  { src: S("t-void"), caption: "Cancel a dish — a reason, and whether the stock is written off" },
+  { src: S("t-approval"), caption: "A senior’s PIN — before anything comes off a bill" },
+  { src: S("t-split"), caption: "Split — one bill, paid by as many as like" },
+  { src: S("t-pay"), caption: "Payment — cash, card, transfer or on account, and the change counted" },
+  { src: S("t-bookings"), caption: "Bookings — a time, a name, a phone and how many" },
+  { src: S("t-delivery"), caption: "Delivery by phone — an address, a name, the dishes, and it’s on its way" },
+  { src: S("t-takeaway"), caption: "Takeaway — a sale at the counter, no table needed" },
+  { src: S("t-till"), caption: "The shift — cash in the drawer, money in and out, an X report and the close" },
+];
+
+/** The owner's Telegram: worded as the bot's own English catalogue words it. */
+const BOT = [
+  {
+    from: "bot" as const,
+    title: "Discount on a bill",
+    lines: ["Michelle Cafe", "whole bill — 46.50 TMT", "By: Aýna", "Reason: “regular guest”", "Table 7"],
+    tone: FIRE,
+  },
+  {
+    from: "bot" as const,
+    title: "A guest’s order was not accepted",
+    lines: ["Order #124, table 3 has been waiting 5 min", "The waiter may not be looking at the phone — worth going over."],
+    tone: AMBER,
+  },
+  {
+    from: "bot" as const,
+    title: "Michelle Cafe · stock",
+    lines: ["Running low:", "• Lamb — 1.8 kg (min 5 kg)", "Ran out:", "• Ayran — “Ayran” on the stop list"],
+    buttons: ["Shopping list", "Open stock"],
+    tone: "#7FB06A",
+  },
+  { from: "owner" as const, lines: ["How much did we take on Friday?"] },
+  {
+    from: "bot" as const,
+    lines: ["Friday: 10,239.80 TMT from 68 paid checks, an average of 150.59. Lamb kebab sold the most."],
+  },
+];
+
+/** What the bot will tell the owner about, without being asked. */
+const NOTICES = [
+  "Every void, discount and price change — who, how much and why",
+  "A table calling a waiter for more than three minutes",
+  "A guest’s order nobody accepted",
+  "The restaurant’s server or a printer gone quiet",
+  "The shift closed, with the takings — or not closed at all",
+  "A bad review",
+  "Stock below its minimum, or run out, with a shopping list",
+  "A debtor at their limit",
+  "A large write-off",
+  "Every Monday, the week in one picture",
+];
+
+/** The AI the platform can switch on for a restaurant, one function at a time. */
+const AI = [
+  ["Translate the menu", "Fixes the spelling and puts every dish into all four languages as one job. The owner reviews it before it is saved."],
+  ["Read an invoice", "A supplier’s invoice from a photo, a PDF or a spreadsheet becomes a stock delivery — posted only once the owner says so."],
+  ["Describe a dish", "Reads the dish’s recipe card and writes its description in every menu language from the real ingredients, with calories, protein, fat and carbs per portion. On one restaurant’s whole menu: 368 of 370 dishes described."],
+  ["Ask about sales", "A question in plain words, in Telegram — “how much on Friday?” — answered from the restaurant’s own figures."],
+  ["Advise", "On prices, on what to buy and on the menu itself: which dishes earn their place and which do not."],
+  ["Reviews", "A reply drafted for each review, and what the reviews keep saying, read across all of them."],
+  ["Explain", "A weekly digest, and a button on the panel’s charts that says in words what a chart is showing."],
 ];
 
 /** Where the line is drawn, in the product's own words. */
@@ -171,11 +284,11 @@ const KNOWS = [
   ],
   [
     "A review comes from a seat",
-    "Only from a table the restaurant’s own staff closed, once per seat, within a fortnight. The restaurant may answer it or report it, and only the platform can take it down — until then it stands exactly as written.",
+    "Only from a table the restaurant’s own staff closed, once per seat, within a fortnight — from the guest’s phone or the tablet at the table, and it says which. The restaurant may answer it or report it, and only the platform can take it down.",
   ],
   [
-    "Nobody is named",
-    "A guest is the number their table calls them. The name in the panel is the restaurant’s own note to itself, and the guest is never shown it.",
+    "The AI does not count",
+    "Every figure the AI talks about is worked out by the product’s own code first; the model is only allowed to put it into words. Even a portion’s calories are the code’s sum — the model only knows what a hundred grams of each ingredient holds. A digest cannot invent a revenue.",
   ],
 ];
 
@@ -183,27 +296,27 @@ const KNOWS = [
 const RUNS = [
   [
     "Four languages",
-    "Turkmen, Russian, English and Turkish on every screen — the guest’s, the waiter’s, the till and the panel. A dish’s own name is translated by the restaurant, and the guest’s phone picks it up.",
+    "Turkmen, Russian, English and Turkish on every screen — the guest’s, the tablet’s, the waiter’s, the kitchen’s, the till and the panel — and in the bot, where each chat picks its own.",
   ],
   [
     "People",
-    "Owner, manager, waiter and cashier, each with permissions of their own and a PIN for the floor. The till draws only the doors a job needs, and every door still checks on its own.",
+    "Owner, manager, waiter, cashier and cook, each with a PIN for the floor and permissions that can be set person by person. The till draws only the doors a job needs, and every door still checks on its own.",
+  ],
+  [
+    "The staff’s app",
+    "One Android app for waiters, table tablets and the kitchen, handed out by the restaurant’s own computer over its own Wi-Fi — no store, no internet, set up by scanning one code. It rings with the screen off and updates itself when nobody is holding it.",
   ],
   [
     "Updates",
-    "The restaurant’s computer checks for a new version every fifteen minutes and installs it only when the shift is closed. If the new one does not come up healthy, it rolls itself back.",
+    "A few megabytes, fetched ahead of time and installed only once the shift is closed and no table has guests. If the new version does not come up healthy within ten minutes, it rolls itself back. A second till and every phone and tablet take theirs from the server in the room.",
   ],
   [
     "Backups",
     "Every six hours, checked for integrity, kept on the computer itself — so the restaurant’s own data does not depend on the line out of it either.",
   ],
   [
-    "Paper",
-    "Kitchen tickets, receipts and the Z-report go to ordinary network thermal printers. A printer that is off or out of paper never fails an order, a payment or a closed shift.",
-  ],
-  [
-    "The bill, asked for from the table",
-    "Guests press «ask for the bill» on their phones. The cloud takes the tap, the restaurant’s own machine decides from its own database whether anything has changed, and prints once — a second identical request prints nothing, and a jammed printer leaves the next one free to try.",
+    "Support without a visit",
+    "Every till, phone and tablet reports its own network from the inside. We can see what is wrong, restart a server, resync it or install its update from our own panel — nobody drives across Ashgabat to reboot a router.",
   ],
   [
     "Who owns what",
@@ -214,8 +327,8 @@ const RUNS = [
     "A table’s address is derived, not stored: six characters with no 0 or O, no 1 or l, drawn once for the restaurant and never changed. Printed codes outlive deployments, so nothing on the wall has to be reprinted.",
   ],
   [
-    "The public page",
-    "Every restaurant on the system is in the directory at sahypa.menu, with its menu, hours and reviews — and a review can only come from a table somebody actually sat at.",
+    "Two plans",
+    "The free one runs the floor: the menus, the waiters, the till, the kitchen and the server. The full one adds stock, costing and the deeper analytics.",
   ],
 ];
 
@@ -223,6 +336,18 @@ const para = "text-[17px] leading-relaxed opacity-80 md:text-[19px]";
 
 function Pill({ children }: { children: string }) {
   return <p className="sh-pill">{children}</p>;
+}
+
+/** One landscape screen with a shadow, for the shots that stand on their own in a section. */
+function Shot({ src, alt, ratio = "aspect-[16/10]", edge, sizes = "(min-width: 768px) 60vw, 100vw" }: { src: string; alt: string; ratio?: string; edge?: string; sizes?: string }) {
+  return (
+    <div
+      className={`relative ${ratio} w-full overflow-hidden rounded-[1rem] md:rounded-[1.25rem]`}
+      style={{ boxShadow: `0 30px 60px -24px rgba(0,0,0,0.35)${edge ? `, inset 0 0 0 1px ${edge}` : ""}` }}
+    >
+      <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+    </div>
+  );
 }
 
 export default function SahypaPage() {
@@ -264,7 +389,7 @@ export default function SahypaPage() {
         <div className="mt-12 px-5 md:mt-16 md:px-10">
           <DriftShot
             src={S("l-hero")}
-            alt="sahypa.menu's front page: “Not a menu. A restaurant in one system”, beside the guest menu, the panel, the waiter's phone and the till around the brand's S"
+            alt="sahypa.menu's front page: the whole restaurant in one system, with the live demo one click away"
             className="aspect-[16/10] w-full"
             priority
           >
@@ -275,7 +400,6 @@ export default function SahypaPage() {
             />
           </DriftShot>
         </div>
-
       </section>
 
       {/* ---- the brief --------------------------------------------------- */}
@@ -289,7 +413,8 @@ export default function SahypaPage() {
             <p className={para}>
               A restaurant in Ashgabat usually runs on a zoo: a QR menu from
               one vendor, a till from another, orders carried to the kitchen by
-              hand, and the day’s takings added up in a notebook.
+              hand, stock in a notebook, and the day’s takings added up at
+              midnight.
             </p>
             <p className={para}>
               Every one of them stops when the internet does, and here it does
@@ -297,9 +422,10 @@ export default function SahypaPage() {
               in the middle of a Friday.
             </p>
             <p className={para}>
-              So we built the whole restaurant as one system: the guest’s table,
-              the waiter’s phone, the till, the owner’s panel, and a server in
-              the room that keeps the floor working on its own.
+              So we built the whole restaurant as one system: the table and the
+              tablet on it, the waiter’s phone, the till, the kitchen, the
+              stock, the owner’s panel — and a server in the room that keeps the
+              floor working on its own.
             </p>
           </div>
         </Reveal>
@@ -309,24 +435,26 @@ export default function SahypaPage() {
       <section className="shell pb-24 md:pb-36" style={paper}>
         <Pill>The system</Pill>
         <SplitReveal className="display-2 mt-8 max-w-[15ch] leading-[1.06]">
-          Five products, one system
+          Eight products, one system
         </SplitReveal>
         <p className="mt-8 max-w-[46ch] text-[15px] leading-relaxed opacity-70 md:text-[17px]">
-          Each wears the colour its own front page gives it. Point at one to see
-          who holds it and what it runs on.
+          Each on a colour of its own. Point at one to see who holds it and what
+          it runs on.
         </p>
         <div className="mt-14 md:mt-20">
           <Ecosystem products={PRODUCTS} line={LINE_LIGHT} />
         </div>
         <p className="mt-14 max-w-[60ch] text-[15px] leading-relaxed opacity-70 md:mt-20 md:text-[17px]">
-          Next on the same core is <span className="font-bold">sahypa.delivery</span>, under
-          the same subscription — and behind all of them sits a platform panel of
-          our own, where restaurants are brought on, looked after, and switched
-          off and back on without losing a thing.
+          Around them: a bot that keeps the owner told, eleven AI functions, an
+          Android app for the staff, and a platform panel of our own, where
+          restaurants are brought on, looked after and supported without a
+          visit. Next on the same core is <span className="font-bold">sahypa.delivery</span>,
+          in development — one basket across several restaurants, a bonus
+          wallet, delivery zones drawn on a map.
         </p>
       </section>
 
-      {/* ---- one order, five products ------------------------------------ */}
+      {/* ---- one order, through the system ------------------------------- */}
       <section className="shell py-24 md:py-0" style={ink}>
         <div className="md:pt-32">
           <Pill>The path of one order</Pill>
@@ -334,7 +462,8 @@ export default function SahypaPage() {
             Nobody rewrites anything
           </SplitReveal>
           <p className="mt-8 max-w-[46ch] text-[15px] leading-relaxed opacity-70 md:text-[17px]">
-            One order crosses the whole system on its own. Scroll it along.
+            One order crosses the whole system on its own — and ends on the
+            shelf and in the owner’s pocket. Scroll it along.
           </p>
         </div>
         <div className="mt-14 md:mt-0">
@@ -357,20 +486,20 @@ export default function SahypaPage() {
                 and no sign-up.
               </p>
               <p className={para}>
-                Every phone at the table adds to one order, each guest’s dishes
-                under their own name, and the bill reads the same way. A waiter
-                or the bill is one tap away.
+                Every phone at the table adds to one order, and the bill reads
+                the same way. A waiter or the bill is one tap away; the way to
+                the place opens on its real map, not on a pin.
               </p>
               <p className={para}>
-                The page wears the restaurant’s own look, keeps the menu
-                readable with no signal, and is the only place a review can be
-                written — by somebody who sat there.
+                The owner picks the menu’s look and sees it live before a guest
+                does. It keeps the menu readable with no signal, and it is the
+                only place a review can be written — by somebody who sat there.
               </p>
             </div>
           </Reveal>
         </div>
         <div className="shell flex flex-wrap items-baseline justify-between gap-4 pt-16 md:pt-24">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] opacity-80">Michelle Cafe, table 5</p>
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] opacity-80">Michelle Cafe, table 5 · the modern design</p>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] opacity-80">390 px · a phone over a plate</p>
         </div>
         <PhoneRail shots={GUEST} />
@@ -383,24 +512,47 @@ export default function SahypaPage() {
               </p>
               <p className="mt-6 max-w-[44ch] text-[17px] leading-relaxed opacity-85">
                 Every restaurant on the system also gets a public page in the
-                directory at sahypa.menu: its menu, its hours and its reviews,
-                sorted by name, by rating, or by who is open now.
+                directory at sahypa.menu — 162 of them now — with its menu, its
+                hours and its reviews, sorted by name, by rating, or by who is
+                open now.
               </p>
             </div>
-            <div
-              className="relative aspect-[16/10] w-full overflow-hidden rounded-[1rem] md:rounded-[1.25rem]"
-              style={{ boxShadow: "0 30px 60px -24px rgba(0,0,0,0.35)" }}
-            >
-              <Image
-                src={S("l-places")}
-                alt="The places directory: search, sorting by name, rating or open now, and restaurant cards with their photos"
-                fill
-                sizes="(min-width: 768px) 55vw, 100vw"
-                className="object-cover"
-              />
-            </div>
+            <Shot src={S("l-places")} alt="The places directory: search, sorting, and restaurant cards with their photos" sizes="(min-width: 768px) 55vw, 100vw" />
           </div>
         </div>
+      </section>
+
+      {/* ---- the tablet -------------------------------------------------- */}
+      <section style={{ backgroundColor: SAGE, color: INK }}>
+        <div className="shell pt-24 md:pt-36">
+          <Pill>Tablet</Pill>
+          <SplitReveal className="display-2 mt-8 max-w-[16ch] leading-[1.06]">
+            A menu that stays on the table
+          </SplitReveal>
+          <Reveal>
+            <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3">
+              <p className={para}>
+                For the guest who would rather not take out a phone, the
+                restaurant puts its own tablet on the table. It adds to the
+                very same order as the phones at that table.
+              </p>
+              <p className={para}>
+                It calls a waiter, asks for the bill, and takes a review at the
+                end of the visit — and a review written on it says so, beside
+                the ones from phones.
+              </p>
+              <p className={para}>
+                A guest’s phone orders over the internet. The tablet orders
+                through the server in the room, so when the line drops it goes
+                on taking orders, and a cart it could not send waits for it.
+              </p>
+            </div>
+          </Reveal>
+          <div className="mt-16 md:mt-24">
+            <Shot src={S("tb-home")} alt="The table tablet at table 5 in the modern design: the café, its rating and hours, the sections as photo cards, and the buttons for the order, a waiter and the bill" ratio="aspect-[1180/820]" edge={EDGE_LIGHT} sizes="(min-width: 768px) 80vw, 100vw" />
+          </div>
+        </div>
+        <Filmstrip shots={TABLET} ratio="aspect-[1180/820]" edge={EDGE_LIGHT} />
       </section>
 
       {/* ---- the waiter -------------------------------------------------- */}
@@ -413,24 +565,28 @@ export default function SahypaPage() {
           <Reveal>
             <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3">
               <p className={para}>
-                Waiters use their own phones. The room opens in a browser from
-                the restaurant’s own server, so there is nothing to install and
-                nothing that needs the internet.
+                Waiters use their own phones, in a browser or in the staff’s
+                Android app. The room comes from the restaurant’s own server, so
+                nothing on the floor needs the internet.
               </p>
               <p className={para}>
-                One screen: the tables, the calling ones first. A new round
-                rings in two rising runs, a call in three pulses — told apart
-                without looking.
+                A new round rings in two rising runs, a call in three pulses —
+                told apart without looking. Dishes move to another table, a
+                table is handed to a colleague, and the kitchen’s «ready» comes
+                dish by dish.
               </p>
               <p className={para}>
-                The stop list sits in the header. A dish marked out there leaves
-                every guest’s menu at once, so nobody orders what the kitchen
-                no longer has.
+                The stop list sits in the header: a dish marked out there leaves
+                every guest’s menu at once. And at night the phone goes dark
+                with the room, instead of lighting a waiter’s face.
               </p>
             </div>
           </Reveal>
         </div>
-        <PhoneRail shots={WAITER} edge={EDGE_LIGHT} />
+        <div className="shell flex flex-wrap items-baseline justify-between gap-4 pt-16 md:pt-24">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] opacity-80">Batyr’s phone · the classic design, the night theme</p>
+        </div>
+        <PhoneRail shots={WAITER} edge={EDGE_DARK} />
       </section>
 
       {/* ---- what the scan leaves behind ---------------------------------- */}
@@ -449,13 +605,12 @@ export default function SahypaPage() {
             <p className={para}>
               Some of it is service, this minute: a table whose phones are about
               to die shows the waiter a figure, because a dead phone is a table
-              that has to be served by hand — the round taken on paper and the
-              bill carried over.
+              that has to be served by hand.
             </p>
             <p className={para}>
               The rest is the restaurant’s own trade: who came back, what they
-              order every time, which sections guests open, and how far a phone
-              gets before it stops short of ordering.
+              order every time, and the dishes guests open again and again but
+              almost never order — a photo or a price that is not working.
             </p>
           </div>
         </Reveal>
@@ -468,14 +623,14 @@ export default function SahypaPage() {
             >
               <Image
                 src={S("w-battery")}
-                alt="The waiter's room: table 2 carries a 9 per cent battery chip beside its guest count"
+                alt="The waiter's room in the dark theme: table 5 carries a 9 per cent battery chip beside its guest count"
                 fill
                 sizes="(min-width: 768px) 32vw, 100vw"
                 className="object-cover"
               />
             </div>
             <figcaption className="mt-4 text-[13px] leading-relaxed opacity-75">
-              <span className="font-bold">9% at table 2.</span> It shows at twenty
+              <span className="font-bold">9% at table 5.</span> It shows at twenty
               per cent and below, takes the lowest phone at the table, and is
               forgotten after half an hour — a healthy battery is not news, and
               an icon on every table is an icon nobody sees.
@@ -486,15 +641,15 @@ export default function SahypaPage() {
             {[
               {
                 src: S("p-guests"),
-                alt: "The panel's guests board: devices, new in 30 days, who came back, and rounds that came from a phone",
+                alt: "The panel's guests board: devices, new ones, who came back, and rounds that came from a phone",
                 bold: "Devices, not people.",
                 note: "The board says so under its own table: a cleared browser, a private tab, a second phone or a shared one each start a new guest, and returns are undercounted. A screen that promised «regulars» would be claiming more than the row holds.",
               },
               {
-                src: S("p-guest"),
-                alt: "One guest's page: visits, rounds, what they spent, what they keep ordering, and every visit with its tickets",
-                bold: "What this one keeps ordering.",
-                note: "Every seating, every ticket inside it, and a private name and note the restaurant writes for itself — «Meret, table by the window». None of it leaves this restaurant.",
+                src: S("p-orders"),
+                alt: "The panel's orders board: rounds by where they came from — a waiter, the QR menu, the tablets, delivery and takeaway",
+                bold: "Where each round came from.",
+                note: "The orders board counts a waiter’s rounds, the QR menu’s, the tablets’ and delivery’s apart — so an owner sees how much of the room now orders on its own, with nobody writing it down.",
               },
             ].map((card) => (
               <figure key={card.src}>
@@ -542,23 +697,102 @@ export default function SahypaPage() {
             <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3">
               <p className={para}>
                 One installer turns any Windows computer into the till and the
-                restaurant’s server at once. A second till, or a waiters’
-                station, sits beside it.
+                restaurant’s server at once, and tunes Windows for the job: no
+                sleep, no update restarts in the middle of service.
               </p>
               <p className={para}>
-                Who signs in decides what they see: a cashier gets the room,
-                takeaway, checks and the drawer; a waiter only the room and the
-                stop list. Everybody signs in with a PIN.
+                Cash, card, transfer or on account, a bill split as the table
+                likes, refunds dish by dish. Bookings, debtors, takeaway and
+                delivery orders taken by phone live on the same screen.
               </p>
               <p className={para}>
-                It stops behaving like a web page: no right-click menu, no photo
-                peeled off the screen, no zoom — a double tap adds a second
-                portion instead.
+                A void, a discount, a debt or the shift’s close asks for a
+                senior’s PIN — and every one of them reaches the owner’s
+                Telegram with who did it and why.
               </p>
             </div>
           </Reveal>
         </div>
         <Filmstrip shots={TILL} edge={EDGE_DARK} />
+      </section>
+
+      {/* ---- the kitchen ------------------------------------------------- */}
+      <section style={{ backgroundColor: EMBER, color: "#fff" }}>
+        <div className="shell py-24 md:py-36">
+          <Pill>Kitchen</Pill>
+          <SplitReveal className="display-2 mt-8 max-w-[15ch] leading-[1.06]">
+            The pass gets a screen
+          </SplitReveal>
+          <Reveal>
+            <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3">
+              <p className={para}>
+                Tickets per station, oldest first, swiped along like cards. A
+                timer on each turns amber, then red, when a dish runs longer
+                than it should.
+              </p>
+              <p className={para}>
+                A cook ticks a dish done and the waiter is told that dish is
+                ready — not the whole round. The screen shows a photo menu with
+                each dish’s recipe, and never a price or a guest’s address.
+              </p>
+              <p className={para}>
+                The panel learns how long each dish, station, cook and hour
+                really takes. A kitchen that would rather keep paper keeps
+                paper: the screen is a switch in the settings.
+              </p>
+            </div>
+          </Reveal>
+          <div className="mt-16 md:mt-24">
+            <Shot src={S("k-board")} alt="The kitchen screen: tickets for tables and a delivery, timers, one ticket running late, dishes ticked off" edge={EDGE_DARK} sizes="(min-width: 768px) 80vw, 100vw" />
+          </div>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 md:mt-10 md:gap-10">
+            <Shot src={S("k-menu")} alt="A dish opened from a delivery ticket on the kitchen screen: its photo, its recipe per portion and the Ready button, with no price" edge={EDGE_DARK} sizes="(min-width: 640px) 45vw, 100vw" />
+            <Shot src={S("k-stations")} alt="The kitchen screen's station picker: all stations, cold kitchen, grill and hot kitchen, each with its count of tickets" edge={EDGE_DARK} sizes="(min-width: 640px) 45vw, 100vw" />
+          </div>
+        </div>
+      </section>
+
+      {/* ---- stock -------------------------------------------------------- */}
+      <section style={{ backgroundColor: SAND, color: INK }}>
+        <div className="shell py-24 md:py-36">
+          <Pill>Stock</Pill>
+          <SplitReveal className="display-2 mt-8 max-w-[15ch] leading-[1.06]">
+            Every portion has a price
+          </SplitReveal>
+          <Reveal>
+            <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3">
+              <p className={para}>
+                Each dish has a recipe, and a recipe can hold another — a sauce,
+                a dough, a stock made in the kitchen. When a table is paid, its
+                ingredients leave the shelf by those recipes.
+              </p>
+              <p className={para}>
+                So every portion has a cost, a margin and a share of its price,
+                against a target the owner sets. Deliveries, write-offs with a
+                photo, and a stocktake counted on a phone keep the shelf honest.
+              </p>
+              <p className={para}>
+                When an ingredient is down to less than one portion, its dishes
+                can leave every menu by themselves, and come back with the next
+                delivery. And it all works from the server’s own panel when the
+                internet does not.
+              </p>
+            </div>
+          </Reveal>
+          <div className="mt-16 md:mt-24">
+            <AssetShelf
+              plain
+              ratio="aspect-[16/10]"
+              edge={EDGE_LIGHT}
+              items={[
+                { src: S("p-costing"), title: "Costing", note: "Price, cost, margin and the cost’s share, dish by dish", wide: true },
+                { src: S("p-techcard"), title: "A recipe", note: "What goes in, how much, and what it costs" },
+                { src: S("p-stockdoc"), title: "A delivery", note: "What came in, at what price — typed, or read off the invoice" },
+                { src: S("p-stock"), title: "The shelf", note: "What there is, and what is running low", wide: true },
+              ]}
+            />
+          </div>
+        </div>
       </section>
 
       {/* ---- the panel --------------------------------------------------- */}
@@ -571,19 +805,19 @@ export default function SahypaPage() {
           <Reveal>
             <div className="mt-14 grid gap-10 md:mt-20 md:grid-cols-3">
               <p className={para}>
-                The panel opens in any browser: the menu with photos and a stop
-                list, the floor with its QR codes, staff with a PIN and
-                permissions each.
+                The panel opens in any browser and installs on a phone with
+                layouts of its own: the day so far on one page, the menu with
+                photos and a stop list, the floor with its QR codes.
               </p>
               <p className={para}>
-                A paper menu in the restaurant’s own colours and fonts, A4 or
-                A5, straight to PDF — and one sheet with every table’s code, to
-                print, cut and stick. The code never changes.
+                Staff with a PIN and permissions set person by person. A paper
+                menu in the restaurant’s own colours, straight to PDF, and a
+                receipt that prints the restaurant’s own logo.
               </p>
               <p className={para}>
-                Revenue, the average check, what sells and how staff perform,
-                for any period, out to Excel. Reviews arrive here too, and get
-                answered where the guest will read it.
+                Revenue, the average check, what sells, how staff and the
+                kitchen perform, for any period, out to Excel. Reviews arrive
+                here too, and get answered where the guest will read them.
               </p>
             </div>
           </Reveal>
@@ -593,14 +827,13 @@ export default function SahypaPage() {
               ratio="aspect-[16/10]"
               edge={EDGE_DARK}
               items={[
-                { src: S("p-summary"), title: "Summary", note: "The day so far — revenue, checks, the floor, what sells", wide: true },
+                { src: S("p-summary"), title: "Summary", note: "What needs attention, the hall now, the shift, the day’s figures", wide: true },
                 { src: S("p-menu"), title: "Menu", note: "Sections as photos, in the order a guest sees them" },
-                { src: S("p-section"), title: "A section", note: "Every dish, its price, and whether it is on" },
-                { src: S("p-tables"), title: "Floor", note: "Zones and tables, each with the code a guest scans" },
+                { src: S("p-guestmenu"), title: "The guest’s menu", note: "Its look, picked and previewed before a guest sees it" },
                 { src: S("p-staff"), title: "Staff", note: "A role, a PIN and permissions per person" },
-                { src: S("p-orders"), title: "Orders", note: "What each table ordered and where the ticket got to" },
                 { src: S("p-analytics"), title: "Analytics", note: "Any period, by section or by dish, out to Excel" },
-                { src: S("p-reviews"), title: "Reviews", note: "Read, answered, or reported", wide: true },
+                { src: S("p-floor"), title: "The floor", note: "Every table now — whose it is, how long, and what it owes" },
+                { src: S("p-reviews"), title: "Reviews", note: "Read, answered, or reported" },
               ]}
             />
           </div>
@@ -630,6 +863,84 @@ export default function SahypaPage() {
         </div>
       </section>
 
+      {/* ---- the bot and the AI ------------------------------------------ */}
+      <section style={{ backgroundColor: OLIVE, color: "#fff" }}>
+        <div className="shell py-24 md:py-36">
+          <Pill>Bot</Pill>
+          <SplitReveal className="display-2 mt-8 max-w-[16ch] leading-[1.06]">
+            The restaurant writes to its owner
+          </SplitReveal>
+          <div className="mt-14 grid gap-12 md:mt-20 md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:gap-16">
+            <div>
+              <Reveal>
+                <p className={para}>
+                  An owner should not have to sit in the panel to know how the
+                  evening is going. The restaurant’s own bot in Telegram tells
+                  them what was not routine — and stays quiet from eleven at
+                  night to nine in the morning.
+                </p>
+              </Reveal>
+              <Reveal y={16} stagger={0.04}>
+                <ul className="mt-10">
+                  {NOTICES.map((n) => (
+                    <li
+                      key={n}
+                      className="py-3 text-[16px] leading-relaxed md:text-[17px]"
+                      style={{ borderTop: `1px solid ${LINE_DARK}` }}
+                    >
+                      {n}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+              <p className="mt-8 max-w-[52ch] text-[15px] leading-relaxed opacity-75">
+                Staff can have the bot too, and see only what their own
+                permissions already let them. Every chat picks its language.
+              </p>
+            </div>
+            <figure>
+              <BotChat notes={BOT} />
+              <figcaption className="mt-5 text-center text-[12px] opacity-60">
+                A drawing of the chat; the words are the bot’s own, the figures are the drawing’s.
+              </figcaption>
+            </figure>
+          </div>
+
+          <div className="mt-24 md:mt-36">
+            <Pill>AI</Pill>
+            <p className="sh-display mt-6 max-w-[18ch] text-[clamp(1.8rem,3vw,2.8rem)] leading-[1.08]">
+              Eleven jobs nobody in a restaurant has time for
+            </p>
+            <p className="mt-6 max-w-[56ch] text-[17px] leading-relaxed opacity-85">
+              Each is switched on for a restaurant by the platform, one at a
+              time, with a weekly limit of its own. And none of them is allowed
+              to count: the code works out every figure, the model only puts it
+              into words.
+            </p>
+            <Reveal y={16} stagger={0.05}>
+              <div className="mt-12 grid gap-x-10 md:grid-cols-2">
+                {AI.map(([title, note]) => (
+                  <div key={title} className="grid gap-2 py-6" style={{ borderTop: `1px solid ${LINE_DARK}` }}>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.18em]">{title}</p>
+                    <p className="max-w-[52ch] text-[16px] leading-relaxed opacity-85">{note}</p>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+            <p className="mt-10 max-w-[64ch] text-[15px] leading-relaxed opacity-75">
+              <span className="font-bold">Being built now:</span> an AI manager in the
+              same bot — a briefing at nine that sets yesterday against a usual day
+              of the same weekday, a watch that writes only when the day clearly
+              falls behind its pace, one line of verdict when the shift closes, and
+              «why?» answered by guests, check, hours and dishes.
+            </p>
+            <div className="mt-12 md:mt-16">
+              <Shot src={S("p-ai")} alt="The panel's AI page: the functions a restaurant has, and what each one does" edge={EDGE_DARK} sizes="(min-width: 768px) 80vw, 100vw" />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ---- paper ------------------------------------------------------- */}
       <section className="shell py-24 md:py-36" style={paper}>
         <Pill>Paper</Pill>
@@ -650,8 +961,8 @@ export default function SahypaPage() {
             </p>
             <p className={para}>
               The receipt ends on the total, so a copy printed later reads like
-              the first; the Z-report closes the drawer on a blind count. A
-              printer that is off or out of paper never fails any of it.
+              the first; the Z-report closes the drawer. A printer that is off or
+              out of paper never fails any of it — and the owner hears about it.
             </p>
           </div>
         </Reveal>
@@ -661,7 +972,7 @@ export default function SahypaPage() {
               { src: S("s-kitchen"), title: "Kitchen ticket", note: "No prices, one per station" },
               { src: S("s-bill"), title: "The table’s bill", note: "Ends on what is owed" },
               { src: S("s-receipt"), title: "Receipt", note: "The total as the last line" },
-              { src: S("s-z"), title: "Z-report", note: "The shift, counted blind" },
+              { src: S("s-z"), title: "Z-report", note: "The shift, counted" },
             ].map((slip) => (
               <figure key={slip.src}>
                 <div className="relative aspect-[3/4] overflow-hidden rounded-[1rem] md:rounded-[1.5rem]" style={{ backgroundColor: BLUSH }}>
@@ -694,12 +1005,14 @@ export default function SahypaPage() {
             <p className={para}>
               The restaurant runs its own copy of the system on the till’s
               computer — Postgres inside the app, nothing else installed. The
-              orders, the tables, the till and the printing live there.
+              orders, the till, the kitchen, the stock and the printing live
+              there.
             </p>
             <p className={para}>
               So the provider can drop and the floor does not notice: waiters,
-              the till and the printers talk to the server in the room, not to
-              the cloud.
+              tablets, the kitchen, the till and the printers talk to the server
+              in the room, not to the cloud. A guest’s own phone does need the
+              internet — and the product says so rather than pretend.
             </p>
             <p className={para}>
               When the line comes back, whatever piled up goes to the cloud by
@@ -712,30 +1025,32 @@ export default function SahypaPage() {
           <OfflineSwitch />
         </div>
         <p className="mt-6 text-[12px] opacity-60">A drawing of the behaviour; the counts are the drawing’s own.</p>
+      </section>
 
-        <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center">
+      {/* ---- the live demo ----------------------------------------------- */}
+      <section className="shell py-24 md:py-36" style={paper}>
+        <div className="grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-14">
           <div>
-            <p className="sh-display max-w-[16ch] text-[clamp(1.5rem,2.4vw,2.2rem)] leading-[1.1]">
-              And the owner can see that it is up
+            <Pill>Live demo</Pill>
+            <p className="sh-display mt-6 max-w-[14ch] text-[clamp(1.8rem,3vw,2.8rem)] leading-[1.08]">
+              Don’t take our word for it
             </p>
-            <p className="mt-5 max-w-[42ch] text-[16px] leading-relaxed opacity-80">
-              The panel lists the restaurant’s own computer, whether it is up and
-              when it last said so — the one page that answers “is the till
-              talking to us?” without a phone call.
+            <p className="mt-6 max-w-[44ch] text-[17px] leading-relaxed opacity-85">
+              The guest’s phone, the tablet, the waiter’s phone, the till and
+              the owner’s panel — the real apps, wired together and running
+              entirely in a visitor’s browser, with no sign-up. Order a dish and
+              watch it cross the restaurant.
             </p>
+            <a
+              href="https://sahypa.menu/try"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sh-pill mt-8 gap-2"
+            >
+              Open the live demo <ArrowNE />
+            </a>
           </div>
-          <div
-            className="relative aspect-[16/10] w-full overflow-hidden rounded-[1rem] md:rounded-[1.25rem]"
-            style={{ boxShadow: "0 30px 60px -24px rgba(0,0,0,0.3)" }}
-          >
-            <Image
-              src={S("p-server")}
-              alt="The panel's restaurant server page: the machine, its state and when it was last seen"
-              fill
-              sizes="(min-width: 768px) 55vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+          <Shot src={S("l-try")} alt="The live demo at sahypa.menu/try: the guest's phone and the waiter's phone side by side, with a hint on what to try first" edge={EDGE_LIGHT} sizes="(min-width: 768px) 55vw, 100vw" />
         </div>
       </section>
 
@@ -783,14 +1098,14 @@ export default function SahypaPage() {
                 </p>
               ))}
               <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.18em] opacity-60">{p.stack}</p>
-              <a
-                href="https://sahypa.menu/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sh-pill mt-4 gap-2 self-start"
-              >
-                sahypa.menu <ArrowNE />
-              </a>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a href="https://sahypa.menu/" target="_blank" rel="noopener noreferrer" className="sh-pill gap-2">
+                  sahypa.menu <ArrowNE />
+                </a>
+                <a href="https://sahypa.menu/try" target="_blank" rel="noopener noreferrer" className="sh-pill gap-2">
+                  Live demo <ArrowNE />
+                </a>
+              </div>
             </div>
           </div>
         </Reveal>
